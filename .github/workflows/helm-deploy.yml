@@ -1,4 +1,4 @@
-name: CI/CD with Helm
+name: Validate Helm charts
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  helm-deploy:
+  validate:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,13 +19,9 @@ jobs:
 
       - name: Lint Helm chart
         run: |
+          helm lint ./Lab-01-Package-App-with-Helm/my-parent-chart
           helm lint ./Lab-07-CICD-with-Helm-Deploy/cicd-app
 
       - name: Render Helm templates
         run: |
           helm template cicd-release ./Lab-07-CICD-with-Helm-Deploy/cicd-app
-
-      - name: Helm deployment
-        run: |
-          echo "Helm chart validation successful"
-          echo "Ready for Kubernetes deployment"
