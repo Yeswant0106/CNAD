@@ -4,7 +4,11 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -12,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Set up Helm
         uses: azure/setup-helm@v4
@@ -25,3 +29,14 @@ jobs:
       - name: Render Helm templates
         run: |
           helm template cicd-release ./Lab-07-CICD-with-Helm-Deploy/cicd-app
+
+      - name: Check replica, port and autoscaling overrides
+        shell: bash
+        run: |
+          chart=./Lab-07-CICD-with-Helm-Deploy/cicd-app
+          helm template ci "$chart" --set replicaCount=3 --set service.port=8080 --show-only templates/deployment.yaml > deployment.yaml
+          grep -Eq '^  replicas: 3$' deployment.yaml
+          grep -Eq 'containerPort: 8080$' deployment.yaml
+          helm template ci "$chart" --set autoscaling.enabled=true > scaled.yaml
+          grep -q '^kind: HorizontalPodAutoscaler$' scaled.yaml
+          if grep -q '^  replicas:' scaled.yaml; then exit 1; fi
