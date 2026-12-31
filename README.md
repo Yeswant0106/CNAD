@@ -1,14 +1,14 @@
 # Kubernetes packaging and validation with Helm
 
-[![Validate Helm charts](https://github.com/Yeswant0106/CNAD/actions/workflows/helm-deploy.yml/badge.svg?branch=main)](https://github.com/Yeswant0106/CNAD/actions/workflows/helm-deploy.yml)
+[![Validate Helm charts](https://github.com/Yeswant0106/kubernetes-helm-deployment/actions/workflows/helm-deploy.yml/badge.svg?branch=main)](https://github.com/Yeswant0106/kubernetes-helm-deployment/actions/workflows/helm-deploy.yml)
 
 Two labs show how to bundle a database dependency with an application and check Kubernetes manifests in GitHub Actions. You can run both checks locally with Git and Helm. No cluster is required.
 
 ## Run the labs
 
 ```sh
-git clone https://github.com/Yeswant0106/CNAD.git
-cd CNAD
+git clone https://github.com/Yeswant0106/kubernetes-helm-deployment.git
+cd kubernetes-helm-deployment
 ```
 
 ### 1. Inspect a chart with a MySQL dependency
