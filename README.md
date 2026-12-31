@@ -1,5 +1,7 @@
 # Kubernetes packaging and validation with Helm
 
+[![Validate Helm charts](https://github.com/Yeswant0106/CNAD/actions/workflows/helm-deploy.yml/badge.svg?branch=main)](https://github.com/Yeswant0106/CNAD/actions/workflows/helm-deploy.yml)
+
 Two labs show how to bundle a database dependency with an application and check Kubernetes manifests in GitHub Actions. You can run both checks locally with Git and Helm. No cluster is required.
 
 ## Run the labs
